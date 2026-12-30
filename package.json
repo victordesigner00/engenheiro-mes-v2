@@ -1,0 +1,27 @@
+{
+  "name": "engenheiro-mes",
+  "version": "0.10.2",
+  "description": "Engenheiro de Software MES - plugin para OpenCode v2. Time de engenharia com 3 perfis (orquestrador-mes, dev-mes, validador-mes), portão zero-cota, catálogo de riscos R1-R10 e 18 cenários de avaliação.",
+  "main": "index.js",
+  "type": "commonjs",
+  "keywords": [
+    "opencode",
+    "plugin",
+    "mes",
+    "engenharia-de-software",
+    "agente"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victordesigner00/engenheiro-mes-v2.git"
+  },
+  "author": "victordesigner00",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "opencode": {
+    "plugin": true,
+    "configFile": "plugin.json"
+  }
+}

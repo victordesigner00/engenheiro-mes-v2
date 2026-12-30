@@ -1,0 +1,40 @@
+{
+  "envSensitive": "(?:(?:^|[\\s\"'\\\\/])\\.env(?:\\.(?!example(?:$|[\\s\"'|;&),])|sample(?:$|[\\s\"'|;&),])|template(?:$|[\\s\"'|;&),]))[a-z0-9_.-]+)?(?=$|[\\s\"'|;&),])|(?:^|[\\s\"'\\\\/])[^\\\\/\\s\"']+\\.env(?:\\.[a-z0-9_-]+)?(?=$|[\\s\"'|;&),])|(?:^|[\\s\"'\\\\/])\\.envrc(?=$|[\\s\"'|;&),]))",
+  "credSensitive": "(?:\\.(?:pem|key|pfx|p12|tfvars(?:\\.json)?)(?=$|[\\s\"'|;&),])|(?:^|[\\s\"'\\\\/])(?:id_rsa|id_ed25519|id_ecdsa|id_dsa|\\.npmrc|\\.pypirc|\\.netrc|\\.git-credentials|credentials\\.json|mcp_config\\.json|service[-_]account[^\\\\/\\s\"']*\\.json|firebase[-_]adminsdk[^\\\\/\\s\"']*\\.json|client[-_]secret[^\\\\/\\s\"']*\\.json)(?=$|[\\s\"'|;&),])|\\.aws[\\\\/]+credentials(?=$|[\\s\"'|;&),])|\\.gemini[\\\\/]+config[\\\\/]+config\\.json(?=$|[\\s\"'|;&),]))",
+  "supabaseMutating": [
+    "apply_migration",
+    "deploy_edge_function",
+    "create_project",
+    "pause_project",
+    "restore_project",
+    "create_branch",
+    "delete_branch",
+    "merge_branch",
+    "rebase_branch",
+    "reset_branch",
+    "delete_feedback",
+    "delete_notebook",
+    "confirm_cost",
+    "run_notebook",
+    "create_notebook",
+    "submit_feedback"
+  ],
+  "firebaseMutating": [
+    "firebase_deploy",
+    "firebase_create_project",
+    "firebase_create_app",
+    "firebase_create_android_sha",
+    "firebase_init",
+    "firebase_login",
+    "firebase_logout",
+    "firebase_update_environment",
+    "auth_update_user",
+    "auth_set_sms_region_policy",
+    "realtimedatabase_set_data",
+    "remoteconfig_update_template",
+    "messaging_send_message"
+  ],
+  "sqlMutatingPattern": "(?i)\\b(?:DROP|TRUNCATE|ALTER|DELETE\\s+FROM|UPDATE\\s+|INSERT\\s+INTO|MERGE\\s+INTO|COPY\\b|CALL\\b|DO\\s+\\$\\$|SET\\s+ROLE\\b|REFRESH\\s+MATERIALIZED\\s+VIEW\\b|LOCK\\s+TABLE\\b|CLUSTER\\b|CREATE\\s+|GRANT\\s+|REVOKE\\s+|REPLACE\\s+|VACUUM|REINDEX|COMMENT\\s+ON)\\b",
+  "mesProtectedPathPattern": "(?i)engenheiro-mes[\\\\/]+(?:hooks\\.json|plugin\\.json|hooks[\\\\/]+(?:trava-seguranca\\.ps1|regras-trava\\.json)|rules[\\\\/]+AGENTS\\.md|agents[\\\\/]+[^\\\\/]+\\.md|skills[\\\\/]+.+|tests[\\\\/]+.+|scripts[\\\\/]+.+|opencode[\\\\/]+.+|docs[\\\\/]+avaliacao[\\\\/]+rubrica\\.md)$",
+  "mesCommandTargetPattern": "(?i)(?:\\bengenheiro-mes\\b|trava-seguranca\\.ps1\\b|regras-trava\\.json\\b|\\bhooks\\.json\\b|delegar-opencode\\.ps1\\b|opencode-seguranca\\.ps1\\b|fila-modelos\\.json\\b)"
+}

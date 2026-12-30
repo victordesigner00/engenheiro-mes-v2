@@ -1,0 +1,16 @@
+{
+  "mes-safety-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file|call_mcp_tool|invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"hooks\\trava-seguranca.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

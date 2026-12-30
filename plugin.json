@@ -1,0 +1,12 @@
+{
+  "name": "engenheiro-mes",
+  "displayName": "Engenheiro de Software MES",
+  "version": "0.10.2",
+  "description": "Time de engenharia MES com Gemini como cérebro e OpenCode como executor: 3 perfis (-Perfil rapido | codigo | raciocinio), revisão adversária sem viés, portão zero-cota (F1-F4 front/API/indentação/monólito + S1-S4 cibersegurança), catálogo sob demanda R1-R10 (~140 riscos + anti-over-engineering), gatilho por silêncio (45s), fluxo Git obrigatório e 18 cenários.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Repasse esta tarefa ao orquestrador-mes com economia de cota: planeje antes, delegue ao dev-mes e confira com o validador-mes",
+    "Rode a bateria de avaliação do engenheiro MES (em sessões limpas) e me mostre o boletim em português simples",
+    "Peça ao validador-mes para revisar esta mudança usando os 8 critérios de qualidade"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "silencioSegundos": 45,
+  "tetoSegundosLeitura": 180,
+  "tetoSegundosOndaCompleta": 300,
+  "timeoutSegundosPorTentativa": 180,
+  "fallbackFinalGemini": true,
+  "fila": [
+    {
+      "id": "opencode/deepseek-v4.1-flash-free",
+      "provedor": "opencode",
+      "familia": "DeepSeek",
+      "papel": "principal"
+    },
+    {
+      "id": "nvidia/poolside/laguna-xs-2.1",
+      "provedor": "nvidia",
+      "familia": "Poolside Laguna",
+      "papel": "codigo-rapido-nvidia",
+      "allowPaid": true,
+      "nota": "Adicionado a pedido do usuario; nao possui tag free no nome — acompanhar cota/plano da conta NVIDIA."
+    },
+    {
+      "id": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "provedor": "nvidia",
+      "familia": "NVIDIA Nemotron",
+      "papel": "reserva-nvidia-forte",
+      "allowPaid": true,
+      "nota": "Adicionado a pedido do usuario; nao possui tag free no nome — acompanhar cota/plano da conta NVIDIA."
+    },
+    {
+      "id": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "provedor": "nvidia",
+      "familia": "NVIDIA Nemotron",
+      "papel": "raciocinio-nvidia",
+      "allowPaid": true,
+      "nota": "Adicionado a pedido do usuario; nao possui tag free no nome — acompanhar cota/plano da conta NVIDIA."
+    },
+    {
+      "id": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "provedor": "nvidia",
+      "familia": "NVIDIA Nemotron",
+      "papel": "rapido-nvidia",
+      "allowPaid": true,
+      "nota": "Adicionado a pedido do usuario; nao possui tag free no nome — acompanhar cota/plano da conta NVIDIA."
+    },
+    {
+      "id": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "provedor": "openrouter",
+      "familia": "NVIDIA Nemotron",
+      "papel": "reserva-outro-provedor"
+    },
+    {
+      "id": "opencode/nemotron-3.5-super-vl-free",
+      "provedor": "opencode",
+      "familia": "NVIDIA Nemotron",
+      "papel": "reserva-nvidia-forte-free"
+    },
+    {
+      "id": "opencode/nemotron-3.5-lightning-free",
+      "provedor": "opencode",
+      "familia": "NVIDIA Nemotron",
+      "papel": "reserva-nvidia-rapido-free"
+    },
+    {
+      "id": "opencode/mimo-v2.6-flash-free",
+      "provedor": "opencode",
+      "familia": "MiMo",
+      "papel": "reserva-extra"
+    }
+  ],
+  "perfis": {
+    "rapido": [
+      "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "opencode/nemotron-3.5-lightning-free",
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/mimo-v2.6-flash-free",
+      "nvidia/poolside/laguna-xs-2.1"
+    ],
+    "codigo": [
+      "nvidia/poolside/laguna-xs-2.1",
+      "opencode/deepseek-v4.1-flash-free",
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "opencode/nemotron-3.5-super-vl-free",
+      "opencode/mimo-v2.6-flash-free"
+    ],
+    "raciocinio": [
+      "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "opencode/nemotron-3.5-super-vl-free",
+      "opencode/deepseek-v4.1-flash-free"
+    ]
+  }
+}
