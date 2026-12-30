@@ -161,7 +161,7 @@ async function setup(ctx) {
     editor.add({
       name: 'mes-portao-zero-cota',
       description:
-        'Portao mecanico zero-cota (somente leitura): checa sintaxe .ps1/.json, anti-monolito, indentacao mista, front vs API, ciberseguranca basica, segredos e comando de teste.',
+        'Portao mecanico zero-cota (somente leitura): checa apenas arquivos alterados/novos no Git (sintaxe .ps1/.json, anti-monolito, indentacao mista, front vs API, ciberseguranca basica e segredos). Nao executa testes nem valida a arvore inteira quando nao ha alteracoes.',
       input: {
         type: 'object',
         properties: {

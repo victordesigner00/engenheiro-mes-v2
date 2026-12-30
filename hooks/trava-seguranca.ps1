@@ -141,7 +141,11 @@ try {
     $rulesPath = Join-Path $PSScriptRoot 'regras-trava.json'
     $rules = Get-Content -LiteralPath $rulesPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
-    $raw = [Console]::In.ReadToEnd()
+    # Le os bytes crus do stdin e decodifica como UTF-8, independente da pagina de codigo do console.
+    $stdinStream = [Console]::OpenStandardInput()
+    $stdinBuffer = New-Object System.IO.MemoryStream
+    $stdinStream.CopyTo($stdinBuffer)
+    $raw = [System.Text.Encoding]::UTF8.GetString($stdinBuffer.ToArray())
     if ($null -ne $raw) { $raw = $raw.TrimStart([char]0xFEFF) }
     if ([string]::IsNullOrWhiteSpace($raw)) {
         Write-AuditLog 'desconhecido' 'stdin-vazio' 'force_ask'

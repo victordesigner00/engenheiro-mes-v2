@@ -40,7 +40,12 @@ try {
         $psi.StandardOutputEncoding = [System.Text.UTF8Encoding]::new($false)
 
         $p = [System.Diagnostics.Process]::Start($psi)
-        $p.StandardInput.Write($inputText)
+        # Grava bytes UTF-8 crus (incluindo o BOM, quando presente) para nao depender
+        # de Console.InputEncoding/StandardInputEncoding (no Windows PowerShell 5.1 o
+        # StreamWriter usaria a pagina OEM, ex.: ibm850, e corromperia o BOM).
+        $inputBytes = [System.Text.Encoding]::UTF8.GetBytes($inputText)
+        $p.StandardInput.BaseStream.Write($inputBytes, 0, $inputBytes.Length)
+        $p.StandardInput.BaseStream.Flush()
         $p.StandardInput.Close()
         $out = $p.StandardOutput.ReadToEnd()
         $err = $p.StandardError.ReadToEnd()

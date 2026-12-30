@@ -26,18 +26,29 @@ Este pacote transforma o fluxo de desenvolvimento em um **time com papéis separ
 - `skills/mes-avaliacao/` — Avaliação executável com **18 cenários prontos** (`AV-01` a `AV-18`, nota mínima `30/36`) e rubrica isolada (`docs/avaliacao/`).
 - `skills/mes-metodo/` — Núcleo do MES (6 dimensões, 13 módulos, critérios de admissão, níveis de evidência e regra de sempre atualizar a avaliação).
 - `hooks.json`, `hooks/regras-trava.json` e `hooks/trava-seguranca.ps1` — Trava automática modularizada (terminal, arquivos sensíveis, Supabase/Firebase e `research` nativo).
-- `tests/` — Testes automáticos da trava (`testar-trava.ps1` + `casos-trava.json`), do portão zero-cota (`testar-pre-validar.ps1`) e verificador de cópias (`verificar-sincronia.ps1`).
+- `tests/` — Testes automáticos da trava (`testar-trava.ps1` + `casos-trava.json`), do portão zero-cota (`testar-pre-validar.ps1`), do plugin OpenCode v2 (`testar-plugin-v2.js`) e verificador da cópia v1 (`verificar-sincronia.ps1`).
 - `docs/` — Mapa oficial, avaliação, referências críticas com links, matriz real de segurança e guia de especializações.
 - `package.json` e `index.js` — Wrapper npm para instalar como **plugin do OpenCode v2**.
 
-## Instalação no OpenCode v2
+## Instalação e atualização no OpenCode v2
 
 ### Via Git (recomendado)
 
 ```powershell
 opencode plugin add https://github.com/victordesigner00/engenheiro-mes-v2.git
+opencode plugin list
 opencode reload
 ```
+
+Se o plugin já estava instalado e o `opencode plugin add` reaproveitar um cache antigo do Git, force a busca do commit mais recente:
+
+```powershell
+opencode plugin update
+opencode plugin list
+opencode reload
+```
+
+O `opencode plugin list` mostra o ID (`engenheiro-mes`), a versão (commit curto do Git) e a origem. O cache do plugin fica em `%USERPROFILE%\.cache\opencode\npm\`.
 
 ### Via npm (após publicar no registro)
 
@@ -45,6 +56,12 @@ opencode reload
 opencode plugin add engenheiro-mes
 opencode reload
 ```
+
+### Compatibilidade
+
+- `index.js` exporta o formato exigido pelo OpenCode v2 (`module.exports = { id, setup }`) e registra as ferramentas via `ctx.tool.transform`; validado no OpenCode 2.2.7.
+- O pacote é CommonJS, não tem dependências de runtime e declara `exports` para `index.js` no `package.json`. A dependência `@opencode/plugin` não é usada nesta versão.
+- `mes-portao-zero-cota` e `mes-gerar-mapa` executam scripts PowerShell de verdade (`powershell.exe` no Windows; `pwsh` em outros sistemas, se instalado).
 
 ## Como usar os agentes MES no OpenCode
 
@@ -55,15 +72,31 @@ Após instalar o plugin, as seguintes ferramentas ficam disponíveis no OpenCode
 | `mes-orquestrador` | Planejamento de tarefas de software (maestro) |
 | `mes-dev` | Implementação de código seguindo o Módulo 11 |
 | `mes-validar` | Revisão independente de qualidade e segurança |
-| `mes-portao-zero-cota` | Verificação mecânica antes de entregar |
+| `mes-portao-zero-cota` | Verificação mecânica antes de entregar (arquivos alterados/novos no Git) |
 | `mes-gerar-mapa` | Mapa de pastas/arquivos do projeto (zero cota de LLM) |
+
+> **Importante:** `mes-orquestrador`, `mes-dev` e `mes-validar` **não acionam subagentes sozinhos**. Cada uma devolve o prompt completo (contexto do projeto + tarefa + instruções do agente) para o assistente executar aquele papel. Já `mes-portao-zero-cota` e `mes-gerar-mapa` executam scripts PowerShell reais.
+
+O `mes-portao-zero-cota` é somente leitura e analisa apenas arquivos alterados/novos no Git (diff). Em árvore limpa, retorna `arquivosAlterados: 0` e `testeExecutado: false`; ele não executa a suíte de testes do projeto nem substitui o `validador-mes`.
 
 Exemplo de uso no chat:
 > "Use a ferramenta mes-orquestrador para planejar a criação de uma API de cadastro de clientes, com esforço médio."
 
+## Testes
+
+```powershell
+node tests\testar-plugin-v2.js
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\testar-trava.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\testar-pre-validar.ps1
+```
+
+- `testar-plugin-v2.js` — valida o export `id + setup`, o registro das 5 ferramentas, os prompts dos agentes, os scripts reais (`mes-gerar-mapa` e `mes-portao-zero-cota`) e o hook de contexto.
+- `testar-trava.ps1` — 107 cenários da trava; grava o stdin em bytes UTF-8 (incluindo BOM), funcionando no Windows PowerShell 5.1.
+- `testar-pre-validar.ps1` — regressões do portão zero-cota.
+
 ## Diferença para a v1 (Antigravity)
 
-A v1 (`engenheiro-mes`) é um plugin do Antigravity/Gemini, instalado em `%USERPROFILE%\.gemini\config\plugins\engenheiro-mes\`. A v2 (`engenheiro-mes-v2`) é um wrapper npm compatível com o **OpenCode v2**, instalado via `opencode plugin add`.
+A v1 (`engenheiro-mes`) é um plugin do Antigravity/Gemini, instalado em `%USERPROFILE%\.gemini\config\plugins\engenheiro-mes\`. A v2 (`engenheiro-mes-v2`) é um wrapper npm compatível com o **OpenCode v2**, instalado via `opencode plugin add` e atualizado via `git push` + `opencode plugin update`.
 
 ## Aviso honesto sobre segurança
 
@@ -74,9 +107,10 @@ A trava automática **é uma camada importante de proteção**, mas não é infa
 
 Veja os detalhes em `docs/03-travas-de-seguranca.md`.
 
-## Como manter as duas cópias alinhadas
+## Como manter as duas cópias da v1 alinhadas
 
-- Cópia principal: pasta onde você guardou o pacote (ex.: `Downloads\engenheiro-mes\`).
+- Cópia principal: pasta onde você guardou o pacote v1 (ex.: `Downloads\engenheiro-mes\`).
 - Cópia instalada: `%USERPROFILE%\.gemini\config\plugins\engenheiro-mes\`.
 - Rode `powershell -NoProfile -ExecutionPolicy Bypass -File tests\verificar-sincronia.ps1` sempre que alterar uma delas.
+- Esse verificador vale **somente para a v1 (Antigravity)**. Na pasta do plugin v2 ele informa `SINCRONIA_NAO_APLICAVEL` e sai sem erro; a v2 é sincronizada por `git push` + `opencode plugin update`.
 - Para ligar ou desligar o agente, use a página **Personalizações / Plugins** do Antigravity.

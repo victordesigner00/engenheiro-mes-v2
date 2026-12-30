@@ -3,6 +3,9 @@
   "version": "0.10.2",
   "description": "Engenheiro de Software MES - plugin para OpenCode v2. Time de engenharia com 3 perfis (orquestrador-mes, dev-mes, validador-mes), portão zero-cota, catálogo de riscos R1-R10 e 18 cenários de avaliação.",
   "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
   "type": "commonjs",
   "keywords": [
     "opencode",
